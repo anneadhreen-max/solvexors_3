@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Solvexors — MBA Internship Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --teal: #0d9e7a;
+  --teal-dark: #077a5e;
+  --teal-light: #e6f7f3;
+  --teal-mid: #b3e8da;
+  --ink: #0f1923;
+  --ink-soft: #3a4a58;
+  --ink-muted: #7a8fa0;
+  --surface: #ffffff;
+  --surface-2: #f5f8fa;
+  --surface-3: #edf2f6;
+  --border: #dde5ed;
+  --border-soft: #edf2f6;
+  --danger: #e53e3e;
+  --danger-light: #fff5f5;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --shadow: 0 2px 12px rgba(15,25,35,0.08);
+  --shadow-lg: 0 8px 40px rgba(15,25,35,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface-2);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 58px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  margin-right: 8px;
+}
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--teal);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-icon svg { width: 16px; height: 16px; }
+.logo-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.logo-name em { color: var(--teal); font-style: normal; }
+
+.nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 0 4px;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+.nav-pill {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 99px;
+  cursor: pointer;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: all 0.18s;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-pill:hover { color: var(--ink); background: var(--surface-2); }
+.nav-pill.active { color: var(--teal-dark); background: var(--teal-light); font-weight: 600; }
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 99px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+}
+
+/* ── PAGES ── */
+.page { display: none; padding: 20px 16px 40px; max-width: 860px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.card-sm { padding: 14px 16px; }
+
+/* ── SECTION LABELS ── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+.divlabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+  margin-top: 22px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* ── FORMS ── */
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fgrid .full { grid-column: 1 / -1; }
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label { font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.02em; }
+.fg input, .fg select, .fg textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13,158,122,0.12);
+}
+.fg textarea { resize: vertical; min-height: 72px; }
+.fg input::placeholder, .fg textarea::placeholder { color: var(--ink-muted); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.18s;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--teal); color: white; border-color: var(--teal); }
+.btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+.btn-danger { color: var(--danger); border-color: #fca5a5; background: var(--danger-light); }
+.btn-danger:hover { background: #fee2e2; }
+.btn-ghost { border-color: transparent; background: transparent; color: var(--ink-muted); padding: 8px 12px; font-size: 13px; }
+.btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-full { width: 100%; }
+
+/* ── STATS ROW ── */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.stat-n { font-size: 26px; font-weight: 700; color: var(--teal); letter-spacing: -0.03em; }
+.stat-l { font-size: 12px; color: var(--ink-muted); margin-top: 2px; font-weight: 500; }
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--surface-2);
+  position: relative;
+}
+.upload-zone:hover, .upload-zone.dragover { border-color: var(--teal); background: var(--teal-light); }
+.upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upload-icon-wrap {
+  width: 48px; height: 48px;
+  background: var(--teal-light);
+  border-radius: 12px;
+  margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.upload-icon-wrap svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+.upload-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.upload-sub { font-size: 12px; color: var(--ink-muted); }
+
+/* ── AI PARSING BOX ── */
+.parse-box {
+  background: linear-gradient(135deg, #f0faf7, #e6f7f3);
+  border: 1.5px solid var(--teal-mid);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 14px;
+  display: none;
+}
+.parse-box.show { display: block; }
+.parse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.parse-title { font-size: 13px; font-weight: 700; color: var(--teal-dark); display: flex; align-items: center; gap: 6px; }
+.ai-chip {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--teal);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+}
+.parse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.parse-field { background: white; border-radius: var(--radius-sm); padding: 8px 11px; border: 1px solid var(--teal-mid); }
+.parse-field .pf-label { font-size: 10px; font-weight: 700; color: var(--teal-dark); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+.parse-field .pf-val { font-size: 13px; font-weight: 500; color: var(--ink); }
+.parse-note { font-size: 12px; color: var(--ink-muted); margin-top: 10px; display: flex; align-items: center; gap: 5px; }
+
+/* ── CHIPS ── */
+.chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  color: var(--ink-muted);
+  background: var(--surface);
+  transition: all 0.15s;
+  user-select: none;
+}
+.chip.on { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal); font-weight: 600; }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.01em;
+}
+.tag-teal { background: var(--teal-light); color: var(--teal-dark); }
+.tag-blue { background: #eff6ff; color: #1d4ed8; }
+.tag-amber { background: var(--amber-light); color: var(--amber); }
+.tag-purple { background: #f5f3ff; color: #6d28d9; }
+.tag-green { background: #f0fdf4; color: #15803d; }
+.tag-coral { background: #fff7ed; color: #c2410c; }
+.tag-gray { background: var(--surface-3); color: var(--ink-soft); }
+
+/* ── STUDENT LIST TABLE ── */
+.student-table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-soft); }
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 680px;
+}
+.student-table thead tr { background: var(--surface-2); }
+.student-table th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+.student-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.student-table tbody tr:last-child td { border-bottom: none; }
+.student-table tbody tr:hover { background: var(--surface-2); }
+.student-table .td-name { font-weight: 600; }
+.student-table .td-score { font-weight: 700; color: var(--teal); }
+.li-link { color: #0a66c2; text-decoration: none; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+.li-link:hover { text-decoration: underline; }
+.avatar-sm {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.td-person { display: flex; align-items: center; gap: 10px; }
+
+/* ── STUDENT PROFILE CARD ── */
+.profile-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15,25,35,0.5);
+  z-index: 200;
+  padding: 20px 16px;
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+}
+.profile-modal.show { display: flex; align-items: flex-start; justify-content: center; }
+.profile-inner {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+  position: relative;
+  margin: auto;
+  animation: slideUp 0.22s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--ink-muted);
+  transition: all 0.15s;
+  line-height: 1;
+}
+.modal-close:hover { background: var(--surface-3); color: var(--ink); }
+.profile-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.profile-name { font-size: 20px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 2px; }
+.profile-role { font-size: 14px; color: var(--ink-muted); margin-bottom: 12px; }
+.profile-detail-row {
+  display: flex; justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+}
+.profile-detail-row:last-child { border-bottom: none; }
+.pd-label { color: var(--ink-muted); font-weight: 500; }
+.pd-val { font-weight: 600; color: var(--ink); text-align: right; max-width: 60%; }
+
+/* ── MATCH CARD ── */
+.match-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: border 0.15s;
+}
+.match-card:hover { border-color: var(--teal-mid); }
+.score-bubble {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--teal-light);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.score-n { font-size: 16px; font-weight: 800; color: var(--teal-dark); line-height: 1; }
+.score-l { font-size: 9px; font-weight: 600; color: var(--teal); letter-spacing: 0.04em; text-transform: uppercase; }
+.match-body { flex: 1; min-width: 0; }
+.match-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.match-sub { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; }
+.match-acts { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+
+/* ── SCREEN CARD ── */
+.screen-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.screen-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.screen-head:hover { background: var(--surface-2); }
+.screen-body { display: none; padding: 14px 16px; border-top: 1px solid var(--border-soft); }
+.screen-body.open { display: block; }
+.cr-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border-soft); font-size: 13px; }
+.cr-row:last-child { border-bottom: none; }
+.cr-l { color: var(--ink-muted); }
+.cr-v { font-weight: 600; color: var(--ink); }
+
+/* ── STATUS PILLS ── */
+.s-status { margin-left: auto; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; flex-shrink: 0; }
+.st-new { background: #eff6ff; color: #1d4ed8; }
+.st-rev { background: var(--amber-light); color: var(--amber); }
+.st-short { background: var(--teal-light); color: var(--teal-dark); }
+.st-rej { background: var(--danger-light); color: var(--danger); }
+
+/* ── DOMAIN GRID ── */
+.domain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.domain-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--surface);
+  user-select: none;
+}
+.domain-card:hover { border-color: var(--teal); background: var(--teal-light); }
+.domain-card.on { border-color: var(--teal); background: var(--teal-light); }
+.domain-card .dn { font-size: 12px; font-weight: 700; color: var(--ink); }
+.domain-card .ds { font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+
+/* ── TOAST ── */
+.toast-container { position: fixed; bottom: 24px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--ink);
+  color: white;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: 8px;
+  animation: toastIn 0.25s ease;
+  max-width: 320px;
+}
+.toast.success { background: var(--teal-dark); }
+.toast.error { background: var(--danger); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── LOADING ── */
+.loading-dots { display: inline-flex; gap: 4px; align-items: center; }
+.loading-dots span {
+  width: 6px; height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: dot 1.2s infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 0%,80%,100% { opacity: 0.2; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
+
+/* ── ROLE BLOCK ── */
+.role-block { border: 1px solid var(--border-soft); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; background: var(--surface-2); }
+.role-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+/* ── ACTIVITY FEED ── */
+.activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+.activity-item:last-child { border-bottom: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-top: 5px; flex-shrink: 0; }
+.activity-dot.amber { background: var(--amber); }
+.activity-dot.blue { background: #3b82f6; }
+.activity-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+.activity-time { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 40px 20px; color: var(--ink-muted); }
+.empty-state svg { width: 40px; height: 40px; stroke: var(--border); fill: none; stroke-width: 1.5; margin-bottom: 12px; }
+.empty-state p { font-size: 14px; font-weight: 500; }
+
+/* ── SEARCH ── */
+.search-wrap { position: relative; margin-bottom: 14px; }
+.search-wrap input { padding-left: 38px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); pointer-events: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .fgrid { grid-template-columns: 1fr; }
+  .fgrid .full { grid-column: 1; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .domain-grid { grid-template-columns: repeat(2, 1fr); }
+  .parse-grid { grid-template-columns: 1fr; }
+  .match-card { flex-wrap: wrap; }
+  .match-acts { flex-direction: row; width: 100%; }
+  .topbar { padding: 0 12px; }
+  .nav-pill { padding: 6px 10px; font-size: 12px; }
+  .page { padding: 16px 12px 40px; }
+}
+
+/* ── UTILITIES ── */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.gap-8 { gap: 8px; }
+.gap-10 { gap: 10px; }
+.mt-4 { margin-top: 4px; }
+.mt-10 { margin-top: 10px; }
+.mt-14 { margin-top: 14px; }
+.mb-14 { margin-bottom: 14px; }
+.text-muted { color: var(--ink-muted); font-size: 12px; }
+.fw-600 { font-weight: 600; }
+.text-danger { color: var(--danger); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+    </div>
+    <span class="logo-name">Solve<em>xors</em></span>
+  </a>
+  <div class="nav-pills">
+    <button class="nav-pill active" onclick="goPage('dash')">Dashboard</button>
+    <button class="nav-pill" onclick="goPage('student')">Add Student</button>
+    <button class="nav-pill" onclick="goPage('list')">Students <span class="badge-count" id="students-badge">0</span></button>
+    <button class="nav-pill" onclick="goPage('company')">Company</button>
+    <button class="nav-pill" onclick="goPage('match')">Matches</button>
+    <button class="nav-pill" onclick="goPage('screen')">Screening</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- STUDENT PROFILE MODAL -->
+<div class="profile-modal" id="profile-modal">
+  <div class="profile-inner">
+    <button class="modal-close" onclick="closeProfile()">×</button>
+    <div class="profile-avatar" id="pm-avatar"></div>
+    <div class="profile-name" id="pm-name"></div>
+    <div class="profile-role" id="pm-role"></div>
+    <div style="margin-bottom:14px" id="pm-tags"></div>
+    <div id="pm-details"></div>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" id="pm-li-btn" style="display:none" onclick="openLI()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </button>
+      <button class="btn btn-sm" onclick="closeProfile()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div class="page active" id="page-dash">
+  <div style="margin-bottom:20px">
+    <div style="font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);letter-spacing:-0.02em;margin-bottom:4px">Welcome back 👋</div>
+    <div style="font-size:14px;color:var(--ink-muted)">Solvexors MBA Internship Platform — Live Dashboard</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-n" id="dash-students">0</div><div class="stat-l">Students</div></div>
+    <div class="stat-card"><div class="stat-n" id="dash-companies">0</div><div class="stat-l">Companies</div></div>
+    <div class="stat-card"><div class="stat-n" id="dash-roles">0</div><div class="stat-l">Active roles</div></div>
+    <div class="stat-card"><div class="stat-n" id="dash-placed">0</div><div class="stat-l">Placed</div></div>
+  </div>
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Recent activity</div>
+    <div id="activity-feed">
+      <div class="empty-state" style="padding:20px">
+        <p>No activity yet — start by adding a student or company</p>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="goPage('student')">+ Add student</button>
+    <button class="btn" onclick="goPage('company')">+ Add company</button>
+    <button class="btn" onclick="goPage('list')">View all students</button>
+  </div>
+</div>
+
+<!-- ── STUDENT REGISTRATION ── -->
+<div class="page" id="page-student">
+  <div class="section-title">Register student</div>
+  <div class="section-sub">Upload a resume — Solvexors AI will extract and auto-fill the profile</div>
+
+  <!-- Upload -->
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Step 1 — Resume upload</div>
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" accept=".pdf,.doc,.docx,.txt" id="resume-file" onchange="handleResumeUpload(this)"/>
+      <div class="upload-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <div class="upload-title" id="upload-title">Drop resume here or tap to upload</div>
+      <div class="upload-sub">PDF, DOC, DOCX — AI will parse automatically</div>
+    </div>
+    <div class="parse-box" id="parse-box">
+      <div class="parse-header">
+        <div class="parse-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Solvexors AI extracted <span class="ai-chip">AI</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="reparse-btn" onclick="reparseResume()">Re-analyse</button>
+      </div>
+      <div class="parse-grid" id="parse-grid"></div>
+      <div class="parse-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Fields below auto-filled. Review and edit before saving.
+      </div>
+    </div>
+    <div id="parsing-status" style="display:none;text-align:center;padding:16px 0">
+      <div style="font-size:13px;color:var(--ink-muted);margin-bottom:8px;font-weight:600">Analysing resume with Solvexors AI</div>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- Personal Details -->
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Step 2 — Personal details</div>
+    <div class="fgrid">
+      <div class="fg"><label>Full name *</label><input type="text" id="s-name" placeholder="e.g. Priya Sharma"/></div>
+      <div class="fg"><label>Email *</label><input type="email" id="s-email" placeholder="priya@iimb.ac.in"/></div>
+      <div class="fg"><label>Phone</label><input type="tel" id="s-phone" placeholder="+91 98765 43210"/></div>
+      <div class="fg"><label>LinkedIn URL</label><input type="url" id="s-linkedin" placeholder="linkedin.com/in/priyasharma"/></div>
+      <div class="fg"><label>MBA Institute *</label>
+        <select id="s-inst">
+          <option value="">-- Select institute --</option>
+          <option>IIM Ahmedabad</option><option>IIM Bangalore</option><option>IIM Calcutta</option>
+          <option>IIM Lucknow</option><option>IIM Kozhikode</option><option>ISB Hyderabad</option>
+          <option>XLRI Jamshedpur</option><option>FMS Delhi</option><option>SP Jain Mumbai</option>
+          <option>MDI Gurgaon</option><option>IIFT Delhi</option><option>TISS Mumbai</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>MBA Year</label>
+        <select id="s-year"><option>Year 1 (Summer Internship)</option><option>Year 2 (Final Placement)</option></select>
+      </div>
+      <div class="fg"><label>CGPA / Percentile</label><input type="text" id="s-cgpa" placeholder="e.g. 3.8/4.0 or 92nd pct"/></div>
+      <div class="fg"><label>Pre-MBA Domain</label>
+        <select id="s-bg">
+          <option value="">-- Select --</option>
+          <option>Engineering / Tech</option><option>Finance / Banking</option><option>Consulting</option>
+          <option>Healthcare / Pharma</option><option>Hospital Administration</option>
+          <option>FMCG / Retail</option><option>Government / Public Sector</option>
+          <option>Media / Entertainment</option><option>Manufacturing</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Years of Experience</label>
+        <select id="s-exp"><option value="">-- Select --</option><option>0–1 year</option><option>2–3 years</option><option>4–5 years</option><option>6+ years</option></select>
+      </div>
+      <div class="fg full"><label>Key Skills</label><input type="text" id="s-skills" placeholder="e.g. Excel, Python, Financial modelling, Lean Six Sigma, SAP"/></div>
+      <div class="fg full"><label>Career Summary</label><textarea id="s-summary" placeholder="Brief about your professional background and achievements..."></textarea></div>
+    </div>
+  </div>
+
+  <!-- Preferences -->
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Step 3 — Internship preferences</div>
+    <div class="fg mb-14">
+      <label>Preferred specializations</label>
+      <div class="chip-group mt-4" id="s-specs">
+        <div class="chip" onclick="this.classList.toggle('on')">Strategy & Consulting</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Finance & Banking</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Product Management</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Marketing & Brand</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Operations & SCM</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Hospital Management</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Healthcare Admin</div>
+        <div class="chip" onclick="this.classList.toggle('on')">HR & OB</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Data & Analytics</div>
+        <div class="chip" onclick="this.classList.toggle('on')">Entrepreneurship</div>
+        <div class="chip" onclick="this.classList.toggle('on')">General Management</div>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="fg"><label>Preferred Sector</label>
+        <select id="s-sector">
+          <option>Open to all</option><option>Management Consulting</option><option>BFSI</option>
+          <option>Hospitals & Healthcare</option><option>Pharma & Life Sciences</option>
+          <option>Tech / SaaS</option><option>E-commerce</option><option>FMCG / Retail</option>
+          <option>Manufacturing</option><option>Media</option>
+        </select>
+      </div>
+      <div class="fg"><label>Preferred Location</label>
+        <select id="s-location">
+          <option>Open to any</option><option>Mumbai</option><option>Bangalore</option>
+          <option>Delhi / NCR</option><option>Hyderabad</option><option>Chennai</option>
+          <option>Pune</option><option>Remote / Hybrid</option>
+        </select>
+      </div>
+      <div class="fg"><label>Stipend Expectation</label>
+        <select id="s-stipend">
+          <option>No preference</option><option>₹30K–50K / month</option><option>₹50K–75K / month</option>
+          <option>₹75K–1L / month</option><option>₹1L+ / month</option>
+        </select>
+      </div>
+      <div class="fg"><label>Duration</label>
+        <select id="s-duration"><option>2 months</option><option>3 months</option><option>6 months</option><option>Flexible</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="saveStudent()">Save student profile</button>
+      <button class="btn" onclick="clearStudentForm()">Clear form</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── STUDENT LIST ── -->
+<div class="page" id="page-list">
+  <div class="section-head">
+    <div>
+      <div class="section-title">All students</div>
+      <div class="section-sub" style="margin-bottom:0">Complete roster of registered MBA candidates</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="goPage('student')">+ Add</button>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search by name, institute, domain..." onInput="filterStudentList(this.value)" style="padding-left:38px"/>
+  </div>
+  <div class="student-table-wrap">
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Institute</th>
+          <th>Domain</th>
+          <th>Exp</th>
+          <th>Skills</th>
+          <th>LinkedIn</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="student-tbody">
+        <tr><td colspan="8"><div class="empty-state"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg><p>No students yet — register the first one</p></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── COMPANY ── -->
+<div class="page" id="page-company">
+  <div class="section-title">Company portal</div>
+  <div class="section-sub">Register your organisation and post internship roles for MBA candidates</div>
+
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Company details</div>
+    <div class="fgrid">
+      <div class="fg"><label>Company name *</label><input type="text" id="c-name" placeholder="e.g. Apollo Hospitals"/></div>
+      <div class="fg"><label>Industry sector *</label>
+        <select id="c-sector">
+          <option value="">-- Select sector --</option>
+          <option>Management Consulting</option><option>Investment Banking</option><option>Private Equity / VC</option>
+          <option>Hospitals & Healthcare</option><option>Pharma & Life Sciences</option>
+          <option>Tech / SaaS</option><option>E-commerce</option><option>FMCG / Retail</option>
+          <option>Manufacturing</option><option>Media / Entertainment</option><option>Financial Services</option>
+        </select>
+      </div>
+      <div class="fg"><label>Headquarters</label><input type="text" id="c-hq" placeholder="Chennai, India"/></div>
+      <div class="fg"><label>Company size</label>
+        <select id="c-size"><option>Startup (&lt;50)</option><option>Small (50–500)</option><option>Mid-size (500–5000)</option><option>Large (5000+)</option><option>MNC</option></select>
+      </div>
+      <div class="fg"><label>Contact person</label><input type="text" id="c-contact" placeholder="HR / Talent Acquisition lead"/></div>
+      <div class="fg"><label>Contact email *</label><input type="email" id="c-email" placeholder="talent@company.com"/></div>
+      <div class="fg"><label>LinkedIn page</label><input type="url" id="c-linkedin" placeholder="linkedin.com/company/apollohospitals"/></div>
+      <div class="fg"><label>Website</label><input type="url" id="c-website" placeholder="https://apollohospitals.com"/></div>
+      <div class="fg full"><label>Company overview</label><textarea id="c-overview" placeholder="What do you do, what is your culture, and what can MBA interns expect?"></textarea></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Active domains</div>
+    <div class="domain-grid" id="c-domains">
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Strategy & Consulting</div><div class="ds">Corp strategy, growth</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Finance & Banking</div><div class="ds">IB, PE, treasury</div></div>
+      <div class="domain-card on" onclick="this.classList.toggle('on')"><div class="dn">Hospital Management</div><div class="ds">Ops, admin, quality</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Healthcare Admin</div><div class="ds">Policy, public health</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Product Management</div><div class="ds">PM, UX, tech</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Marketing & Brand</div><div class="ds">Brand, digital, GTM</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Operations & SCM</div><div class="ds">Logistics, lean, supply</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Data & Analytics</div><div class="ds">BI, AI, data science</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">HR & OB</div><div class="ds">Talent, culture, L&D</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">Entrepreneurship</div><div class="ds">Ventures, incubation</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">General Management</div><div class="ds">Cross-functional GM</div></div>
+      <div class="domain-card" onclick="this.classList.toggle('on')"><div class="dn">International Business</div><div class="ds">Trade, global ops</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="divlabel" style="margin-top:0">Internship roles</div>
+    <div id="roles-container"></div>
+    <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">
+      <button class="btn btn-sm" onclick="addRole()">+ Add role</button>
+      <button class="btn btn-primary" onclick="saveCompany()">Post on Solvexors</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MATCH ENGINE ── -->
+<div class="page" id="page-match">
+  <div class="section-title">Match engine</div>
+  <div class="section-sub">AI-scored pairings across all domains</div>
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <div class="fg" style="flex:1;min-width:140px"><label>Domain</label>
+      <select onchange="filterMatch(this.value)">
+        <option value="all">All domains</option>
+        <option value="Strategy">Strategy</option><option value="Finance">Finance</option>
+        <option value="Hospital">Hospital Mgmt</option><option value="Healthcare">Healthcare</option>
+        <option value="Product">Product</option><option value="Operations">Operations</option>
+      </select>
+    </div>
+    <div class="fg" style="flex:1;min-width:140px"><label>Min score</label>
+      <select onchange="filterMatchScore(this.value)">
+        <option value="0">All matches</option><option value="80">80%+</option><option value="90">90%+</option>
+      </select>
+    </div>
+  </div>
+  <div id="match-list">
+    <div class="match-card" data-domain="Strategy" data-score="94">
+      <div class="score-bubble"><div class="score-n">94%</div><div class="score-l">match</div></div>
+      <div class="match-body">
+        <div class="match-title">Ananya Krishnan → McKinsey & Co. · Strategy Intern</div>
+        <div class="match-sub">IIM Bangalore · Finance background · 3 yrs exp</div>
+        <div class="chip-group"><span class="tag tag-teal">Strategy</span><span class="tag tag-blue">Mumbai</span><span class="tag tag-green">₹1L/mo</span></div>
+      </div>
+      <div class="match-acts">
+        <button class="btn btn-sm btn-primary" style="color:white">Confirm</button>
+        <button class="btn btn-sm">Details</button>
+      </div>
+    </div>
+    <div class="match-card" data-domain="Hospital" data-score="91">
+      <div class="score-bubble"><div class="score-n">91%</div><div class="score-l">match</div></div>
+      <div class="match-body">
+        <div class="match-title">Meera Nair → Apollo Hospitals · Hospital Ops Intern</div>
+        <div class="match-sub">ISB Hyderabad · Healthcare Admin · 4 yrs exp</div>
+        <div class="chip-group"><span class="tag tag-purple">Hospital Mgmt</span><span class="tag tag-teal">Chennai</span><span class="tag tag-green">₹55K/mo</span></div>
+      </div>
+      <div class="match-acts">
+        <button class="btn btn-sm btn-primary" style="color:white">Confirm</button>
+        <button class="btn btn-sm">Details</button>
+      </div>
+    </div>
+    <div class="match-card" data-domain="Finance" data-score="88">
+      <div class="score-bubble"><div class="score-n">88%</div><div class="score-l">match</div></div>
+      <div class="match-body">
+        <div class="match-title">Rohan Mehta → Goldman Sachs · IB Intern</div>
+        <div class="match-sub">IIM Ahmedabad · Engineering · 4 yrs exp</div>
+        <div class="chip-group"><span class="tag tag-blue">Finance</span><span class="tag tag-teal">Mumbai</span><span class="tag tag-amber">Quant skills</span></div>
+      </div>
+      <div class="match-acts">
+        <button class="btn btn-sm btn-primary" style="color:white">Confirm</button>
+        <button class="btn btn-sm">Details</button>
+      </div>
+    </div>
+    <div class="match-card" data-domain="Healthcare" data-score="85">
+      <div class="score-bubble"><div class="score-n">85%</div><div class="score-l">match</div></div>
+      <div class="match-body">
+        <div class="match-title">Kabir Sharma → Fortis Healthcare · Strategy Intern</div>
+        <div class="match-sub">FMS Delhi · Pharma · 3 yrs exp</div>
+        <div class="chip-group"><span class="tag tag-purple">Healthcare</span><span class="tag tag-teal">Delhi/NCR</span><span class="tag tag-green">₹60K/mo</span></div>
+      </div>
+      <div class="match-acts">
+        <button class="btn btn-sm btn-primary" style="color:white">Confirm</button>
+        <button class="btn btn-sm">Details</button>
+      </div>
+    </div>
+    <div class="match-card" data-domain="Product" data-score="82">
+      <div class="score-bubble"><div class="score-n">82%</div><div class="score-l">match</div></div>
+      <div class="match-body">
+        <div class="match-title">Sneha Patel → Amazon India · PM Intern</div>
+        <div class="match-sub">ISB Hyderabad · Tech · 5 yrs exp</div>
+        <div class="chip-group"><span class="tag tag-blue">Product</span><span class="tag tag-teal">Bangalore</span><span class="tag tag-green">₹85K/mo</span></div>
+      </div>
+      <div class="match-acts">
+        <button class="btn btn-sm btn-primary" style="color:white">Confirm</button>
+        <button class="btn btn-sm">Details</button>
+      </div>
+    </div>
+    <div class="match-card" data-domain="Operations" data-score="79">
+      <div class="score-bubble"><div class="score-n">79%</div><div class="score-l">match</div></div>
+      <div class="match-body">
+        <div class="match-title">Arjun Verma → Mahindra Logistics · SCM Intern</div>
+        <div class="match-sub">MDI Gurgaon · Manufacturing · 2 yrs exp</div>
+        <div class="chip-group"><span class="tag tag-amber">Operations</span><span class="tag tag-teal">Pune</span><span class="tag tag-green">₹45K/mo</span></div>
+      </div>
+      <div class="match-acts">
+        <button class="btn btn-sm btn-primary" style="color:white">Confirm</button>
+        <button class="btn btn-sm">Details</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCREENING ── -->
+<div class="page" id="page-screen">
+  <div class="section-title">Screening pipeline</div>
+  <div class="section-sub">Track candidates through recruitment stages</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+    <button class="chip on" onclick="filterScreen('',this)">All</button>
+    <button class="chip" onclick="filterScreen('st-new',this)">New</button>
+    <button class="chip" onclick="filterScreen('st-rev',this)">Under review</button>
+    <button class="chip" onclick="filterScreen('st-short',this)">Shortlisted</button>
+    <button class="chip" onclick="filterScreen('st-rej',this)">Rejected</button>
+  </div>
+  <div id="screen-list">
+    <div class="screen-card" data-status="st-short">
+      <div class="screen-head" onclick="toggleScreen(this)">
+        <div class="avatar-sm">AK</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--ink)">Ananya Krishnan</div><div style="font-size:12px;color:var(--ink-muted)">McKinsey — Strategy Intern</div></div>
+        <span class="s-status st-short">Shortlisted</span>
+      </div>
+      <div class="screen-body">
+        <div class="cr-row"><span class="cr-l">Match score</span><span class="cr-v" style="color:var(--teal)">94%</span></div>
+        <div class="cr-row"><span class="cr-l">Domain</span><span class="cr-v">Strategy & Consulting</span></div>
+        <div class="cr-row"><span class="cr-l">Institute</span><span class="cr-v">IIM Bangalore</span></div>
+        <div class="cr-row"><span class="cr-l">Experience</span><span class="cr-v">3 yrs (Finance)</span></div>
+        <div class="cr-row"><span class="cr-l">CGPA</span><span class="cr-v">3.9 / 4.0</span></div>
+        <div class="cr-row"><span class="cr-l">Current stage</span><span class="cr-v">Case interview — May 2</span></div>
+        <div class="act-bar" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm">Advance to offer</button>
+          <button class="btn btn-sm">Feedback form</button>
+          <button class="btn btn-danger btn-sm">Reject</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-card" data-status="st-short">
+      <div class="screen-head" onclick="toggleScreen(this)">
+        <div class="avatar-sm" style="background:#f5f3ff;color:#6d28d9">MN</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--ink)">Meera Nair</div><div style="font-size:12px;color:var(--ink-muted)">Apollo Hospitals — Hospital Ops Intern</div></div>
+        <span class="s-status st-short">Shortlisted</span>
+      </div>
+      <div class="screen-body">
+        <div class="cr-row"><span class="cr-l">Match score</span><span class="cr-v" style="color:var(--teal)">91%</span></div>
+        <div class="cr-row"><span class="cr-l">Domain</span><span class="cr-v">Hospital Management</span></div>
+        <div class="cr-row"><span class="cr-l">Institute</span><span class="cr-v">ISB Hyderabad</span></div>
+        <div class="cr-row"><span class="cr-l">Experience</span><span class="cr-v">4 yrs (Hospital Admin)</span></div>
+        <div class="cr-row"><span class="cr-l">Stage</span><span class="cr-v">Panel interview — May 5</span></div>
+        <div class="act-bar" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm">Advance to offer</button>
+          <button class="btn btn-sm">Scorecard</button>
+          <button class="btn btn-danger btn-sm">Reject</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-card" data-status="st-rev">
+      <div class="screen-head" onclick="toggleScreen(this)">
+        <div class="avatar-sm">RM</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--ink)">Rohan Mehta</div><div style="font-size:12px;color:var(--ink-muted)">Goldman Sachs — IB Intern</div></div>
+        <span class="s-status st-rev">Under review</span>
+      </div>
+      <div class="screen-body">
+        <div class="cr-row"><span class="cr-l">Match score</span><span class="cr-v" style="color:var(--teal)">88%</span></div>
+        <div class="cr-row"><span class="cr-l">Domain</span><span class="cr-v">Finance & Banking</span></div>
+        <div class="cr-row"><span class="cr-l">Stage</span><span class="cr-v">Resume review — pending HR</span></div>
+        <div class="act-bar" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm">Move to shortlist</button>
+          <button class="btn btn-sm">Interview tips</button>
+          <button class="btn btn-danger btn-sm">Reject</button>
+        </div>
+      </div>
+    </div>
+    <div class="screen-card" data-status="st-new">
+      <div class="screen-head" onclick="toggleScreen(this)">
+        <div class="avatar-sm" style="background:#f5f3ff;color:#6d28d9">KS</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--ink)">Kabir Sharma</div><div style="font-size:12px;color:var(--ink-muted)">Fortis Healthcare — Strategy Intern</div></div>
+        <span class="s-status st-new">New</span>
+      </div>
+      <div class="screen-body">
+        <div class="cr-row"><span class="cr-l">Match score</span><span class="cr-v" style="color:var(--teal)">85%</span></div>
+        <div class="cr-row"><span class="cr-l">Domain</span><span class="cr-v">Healthcare Admin</span></div>
+        <div class="cr-row"><span class="cr-l">Stage</span><span class="cr-v">Not yet reviewed</span></div>
+        <div class="act-bar" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm">Start review</button>
+          <button class="btn btn-sm">Screening checklist</button>
+          <button class="btn btn-danger btn-sm">Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let students = JSON.parse(localStorage.getItem('solvexors_students') || '[]');
+let companies = JSON.parse(localStorage.getItem('solvexors_companies') || '[]');
+let activities = JSON.parse(localStorage.getItem('solvexors_activities') || '[]');
+let roleCount = 1;
+let currentResumeText = '';
+let currentProfileLI = '';
+let extractedData = {};
+
+// ── NAVIGATION ──
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-pill').forEach((b, i) => {
+    const ids = ['dash','student','list','company','match','screen'];
+    b.classList.toggle('active', ids[i] === id);
+  });
+  if (id === 'dash') updateDashboard();
+  if (id === 'list') renderStudentList();
+}
+
+// ── TOAST ──
+function showToast(msg, type='') {
+  const tc = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = (type==='success'?'✓ ':type==='error'?'✕ ':'') + msg;
+  tc.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity 0.4s'; setTimeout(()=>t.remove(),400); }, 3000);
+}
+
+// ── SAVE/LOAD ──
+function saveData() {
+  localStorage.setItem('solvexors_students', JSON.stringify(students));
+  localStorage.setItem('solvexors_companies', JSON.stringify(companies));
+  localStorage.setItem('solvexors_activities', JSON.stringify(activities));
+  document.getElementById('students-badge').textContent = students.length;
+  updateDashboardNums();
+}
+
+function addActivity(text, type='') {
+  activities.unshift({ text, type, time: new Date().toLocaleString() });
+  if (activities.length > 20) activities.pop();
+  localStorage.setItem('solvexors_activities', JSON.stringify(activities));
+}
+
+function updateDashboardNums() {
+  document.getElementById('dash-students').textContent = students.length;
+  document.getElementById('dash-companies').textContent = companies.length;
+  document.getElementById('dash-roles').textContent = companies.reduce((a,c)=>a+(c.roles||[]).length,0);
+  document.getElementById('dash-placed').textContent = students.filter(s=>s.status==='placed').length;
+  document.getElementById('students-badge').textContent = students.length;
+}
+
+function updateDashboard() {
+  updateDashboardNums();
+  const feed = document.getElementById('activity-feed');
+  if (!activities.length) {
+    feed.innerHTML = '<div class="empty-state" style="padding:20px"><p>No activity yet — start by adding a student or company</p></div>';
+    return;
+  }
+  feed.innerHTML = activities.slice(0,8).map(a => `
+    <div class="activity-item">
+      <div class="activity-dot ${a.type}"></div>
+      <div><div class="activity-text">${a.text}</div><div class="activity-time">${a.time}</div></div>
+    </div>`).join('');
+}
+
+// ── RESUME UPLOAD ──
+async function handleResumeUpload(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  document.getElementById('upload-title').textContent = file.name + ' — uploaded';
+  document.getElementById('upload-zone').style.borderColor = 'var(--teal)';
+  await parseResume(file);
+}
+
+async function parseResume(file) {
+  document.getElementById('parsing-status').style.display = 'block';
+  document.getElementById('parse-box').classList.remove('show');
+
+  // Read file as text for TXT, or extract filename for PDF/DOC
+  let fileContent = '';
+  if (file.type === 'text/plain') {
+    fileContent = await file.text();
+  } else {
+    fileContent = `File: ${file.name} (${(file.size/1024).toFixed(0)} KB) - ${file.type}`;
+  }
+  currentResumeText = fileContent;
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are an expert HR data extractor for an MBA internship platform called Solvexors. 
+Extract details from the resume text provided and return ONLY valid JSON with these fields:
+{
+  "name": "full name",
+  "email": "email address or empty string",
+  "phone": "phone number or empty string",
+  "linkedin": "linkedin URL or handle or empty string",
+  "institute": "MBA institute name or empty string",
+  "cgpa": "CGPA or percentile or empty string",
+  "background": "pre-MBA domain/industry",
+  "experience": "e.g. 3 years",
+  "skills": "comma separated key skills",
+  "summary": "2-3 sentence professional summary",
+  "specializations": "comma separated suggested MBA specializations from: Strategy & Consulting, Finance & Banking, Product Management, Marketing & Brand, Operations & SCM, Hospital Management, Healthcare Admin, HR & OB, Data & Analytics, Entrepreneurship, General Management"
+}
+Return ONLY the JSON object, no explanation, no markdown.`,
+        messages: [{ role: 'user', content: `Extract details from this resume:\n\n${fileContent.substring(0, 8000)}` }]
+      })
+    });
+
+    const data = await resp.json();
+    const text = data.content?.[0]?.text || '';
+    try {
+      const clean = text.replace(/```json|```/g,'').trim();
+      extractedData = JSON.parse(clean);
+      showExtracted(extractedData);
+    } catch(e) {
+      showToast('Could not parse AI response. Please fill manually.', 'error');
+    }
+  } catch(err) {
+    showToast('AI parsing failed — please fill details manually.', 'error');
+  } finally {
+    document.getElementById('parsing-status').style.display = 'none';
+  }
+}
+
+function showExtracted(d) {
+  const fields = [
+    ['Name', d.name],['Email', d.email],['LinkedIn', d.linkedin],
+    ['Institute', d.institute],['CGPA', d.cgpa],['Background', d.background],
+    ['Experience', d.experience],['Skills', d.skills ? d.skills.substring(0,60)+'...' : ''],
+    ['Specializations', d.specializations ? d.specializations.substring(0,60)+'...' : '']
+  ].filter(f => f[1]);
+
+  document.getElementById('parse-grid').innerHTML = fields.map(([l,v]) =>
+    `<div class="parse-field"><div class="pf-label">${l}</div><div class="pf-val">${v}</div></div>`
+  ).join('');
+  document.getElementById('parse-box').classList.add('show');
+
+  // Auto-fill form
+  if (d.name) document.getElementById('s-name').value = d.name;
+  if (d.email) document.getElementById('s-email').value = d.email;
+  if (d.phone) document.getElementById('s-phone').value = d.phone;
+  if (d.linkedin) document.getElementById('s-linkedin').value = d.linkedin;
+  if (d.cgpa) document.getElementById('s-cgpa').value = d.cgpa;
+  if (d.skills) document.getElementById('s-skills').value = d.skills;
+  if (d.summary) document.getElementById('s-summary').value = d.summary;
+
+  // Match institute
+  if (d.institute) {
+    const instSel = document.getElementById('s-inst');
+    for (let o of instSel.options) {
+      if (o.value && d.institute.toLowerCase().includes(o.value.toLowerCase().split(' ')[2] || o.value.toLowerCase().split(' ')[1] || '')) {
+        instSel.value = o.value; break;
+      }
+    }
+  }
+
+  // Match background
+  if (d.background) {
+    const bgSel = document.getElementById('s-bg');
+    for (let o of bgSel.options) {
+      if (d.background.toLowerCase().includes(o.value.toLowerCase().split('/')[0].trim().toLowerCase())) {
+        bgSel.value = o.value; break;
+      }
+    }
+  }
+
+  // Match experience
+  if (d.experience) {
+    const expSel = document.getElementById('s-exp');
+    const num = parseInt(d.experience);
+    if (!isNaN(num)) {
+      if (num <= 1) expSel.value = '0–1 year';
+      else if (num <= 3) expSel.value = '2–3 years';
+      else if (num <= 5) expSel.value = '4–5 years';
+      else expSel.value = '6+ years';
+    }
+  }
+
+  // Auto-select specialization chips
+  if (d.specializations) {
+    const specs = d.specializations.split(',').map(s=>s.trim().toLowerCase());
+    document.querySelectorAll('#s-specs .chip').forEach(chip => {
+      if (specs.some(sp => chip.textContent.toLowerCase().includes(sp.split(' ')[0]) || sp.includes(chip.textContent.toLowerCase().split(' ')[0]))) {
+        chip.classList.add('on');
+      }
+    });
+  }
+
+  showToast('Resume parsed — profile auto-filled!', 'success');
+}
+
+async function reparseResume() {
+  if (!currentResumeText) { showToast('No resume loaded.', 'error'); return; }
+  document.getElementById('parsing-status').style.display = 'block';
+  document.getElementById('parse-box').classList.remove('show');
+  const fakeFile = new Blob([currentResumeText], {type:'text/plain'});
+  fakeFile.name = 'resume.txt';
+  await parseResume(Object.assign(fakeFile, {name:'resume.txt'}));
+}
+
+// ── SAVE STUDENT ──
+function saveStudent() {
+  const name = document.getElementById('s-name').value.trim();
+  const email = document.getElementById('s-email').value.trim();
+  if (!name) { showToast('Please enter student name.', 'error'); return; }
+
+  const specs = [...document.querySelectorAll('#s-specs .chip.on')].map(c=>c.textContent).join(', ');
+
+  const student = {
+    id: Date.now(),
+    name,
+    email,
+    phone: document.getElementById('s-phone').value,
+    linkedin: document.getElementById('s-linkedin').value,
+    institute: document.getElementById('s-inst').value,
+    year: document.getElementById('s-year').value,
+    cgpa: document.getElementById('s-cgpa').value,
+    background: document.getElementById('s-bg').value,
+    experience: document.getElementById('s-exp').value,
+    skills: document.getElementById('s-skills').value,
+    summary: document.getElementById('s-summary').value,
+    specializations: specs,
+    sector: document.getElementById('s-sector').value,
+    location: document.getElementById('s-location').value,
+    stipend: document.getElementById('s-stipend').value,
+    duration: document.getElementById('s-duration').value,
+    status: 'active',
+    addedOn: new Date().toLocaleDateString()
+  };
+
+  students.unshift(student);
+  addActivity(`${name} registered from ${student.institute || 'institute not specified'}`, '');
+  saveData();
+  showToast(`${name} saved to Solvexors!`, 'success');
+  clearStudentForm();
+  goPage('list');
+}
+
+function clearStudentForm() {
+  ['s-name','s-email','s-phone','s-linkedin','s-cgpa','s-skills','s-summary'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('s-inst').value = '';
+  document.getElementById('s-bg').value = '';
+  document.getElementById('s-exp').value = '';
+  document.querySelectorAll('#s-specs .chip').forEach(c=>c.classList.remove('on'));
+  document.getElementById('parse-box').classList.remove('show');
+  document.getElementById('upload-title').textContent = 'Drop resume here or tap to upload';
+  document.getElementById('upload-zone').style.borderColor = '';
+  document.getElementById('resume-file').value = '';
+  currentResumeText = '';
+  extractedData = {};
+}
+
+// ── STUDENT LIST ──
+function renderStudentList(filter='') {
+  const tbody = document.getElementById('student-tbody');
+  const list = filter
+    ? students.filter(s => `${s.name} ${s.institute} ${s.specializations} ${s.background}`.toLowerCase().includes(filter.toLowerCase()))
+    : students;
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg><p>${filter ? 'No results found' : 'No students registered yet'}</p></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(s => {
+    const initials = s.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+    const spec = s.specializations ? s.specializations.split(',')[0].trim() : '—';
+    const li = s.linkedin ? `<a class="li-link" href="${s.linkedin.startsWith('http')?s.linkedin:'https://'+s.linkedin}" target="_blank">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#0a66c2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      View</a>` : '<span style="color:var(--ink-muted);font-size:12px">—</span>';
+    return `<tr>
+      <td><div class="td-person"><div class="avatar-sm">${initials}</div><div><div class="td-name">${s.name}</div><div style="font-size:11px;color:var(--ink-muted)">${s.email||'—'}</div></div></div></td>
+      <td>${s.institute||'—'}</td>
+      <td><span class="tag tag-teal">${spec}</span></td>
+      <td>${s.experience||'—'}</td>
+      <td style="max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.skills||'—'}</td>
+      <td>${li}</td>
+      <td><span class="tag ${s.status==='placed'?'tag-green':'tag-gray'}">${s.status||'active'}</span></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="viewProfile(${s.id})">View</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function filterStudentList(val) { renderStudentList(val); }
+
+// ── PROFILE MODAL ──
+function viewProfile(id) {
+  const s = students.find(st => st.id === id);
+  if (!s) return;
+  const initials = s.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('pm-avatar').textContent = initials;
+  document.getElementById('pm-name').textContent = s.name;
+  document.getElementById('pm-role').textContent = `${s.institute||'MBA Candidate'} · ${s.year||''}`;
+  document.getElementById('pm-tags').innerHTML = (s.specializations||'').split(',').slice(0,3).map(sp=>`<span class="tag tag-teal" style="margin-right:4px;margin-bottom:4px">${sp.trim()}</span>`).join('');
+
+  const fields = [
+    ['Email', s.email],['Phone', s.phone],['CGPA', s.cgpa],
+    ['Pre-MBA background', s.background],['Experience', s.experience],
+    ['Preferred sector', s.sector],['Preferred location', s.location],
+    ['Stipend expectation', s.stipend],['Duration', s.duration],
+    ['Skills', s.skills],['Added on', s.addedOn]
+  ].filter(f=>f[1]);
+
+  document.getElementById('pm-details').innerHTML = fields.map(([l,v])=>
+    `<div class="profile-detail-row"><span class="pd-label">${l}</span><span class="pd-val">${v}</span></div>`
+  ).join('');
+
+  if (s.summary) {
+    document.getElementById('pm-details').innerHTML += `<div style="margin-top:12px;padding:10px;background:var(--surface-2);border-radius:var(--radius-sm);font-size:13px;color:var(--ink-soft);line-height:1.6">${s.summary}</div>`;
+  }
+
+  currentProfileLI = s.linkedin;
+  const liBtn = document.getElementById('pm-li-btn');
+  liBtn.style.display = s.linkedin ? 'inline-flex' : 'none';
+
+  document.getElementById('profile-modal').classList.add('show');
+}
+
+function openLI() {
+  if (currentProfileLI) window.open(currentProfileLI.startsWith('http') ? currentProfileLI : 'https://' + currentProfileLI, '_blank');
+}
+
+function closeProfile() {
+  document.getElementById('profile-modal').classList.remove('show');
+}
+
+// ── COMPANY ──
+function addRole() {
+  roleCount++;
+  const container = document.getElementById('roles-container');
+  const div = document.createElement('div');
+  div.className = 'role-block';
+  div.id = 'role-' + roleCount;
+  div.innerHTML = `
+    <div class="role-block-head">
+      <div style="font-size:13px;font-weight:700;color:var(--ink)">Role ${roleCount}</div>
+      <button class="btn btn-danger btn-sm" onclick="this.closest('.role-block').remove()">Remove</button>
+    </div>
+    <div class="fgrid">
+      <div class="fg"><label>Role title</label><input type="text" placeholder="e.g. Hospital Operations Intern"/></div>
+      <div class="fg"><label>Domain</label><select>
+        <option>Strategy & Consulting</option><option>Finance & Banking</option>
+        <option>Hospital Management</option><option>Healthcare Admin</option>
+        <option>Product Management</option><option>Marketing & Brand</option>
+        <option>Operations & SCM</option><option>Data & Analytics</option>
+        <option>HR & OB</option><option>General Management</option>
+      </select></div>
+      <div class="fg"><label>Location</label><select>
+        <option>Mumbai</option><option>Bangalore</option><option>Delhi/NCR</option>
+        <option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+        <option>Remote</option><option>Hybrid</option>
+      </select></div>
+      <div class="fg"><label>Stipend (₹/mo)</label><input type="text" placeholder="e.g. 60,000"/></div>
+      <div class="fg"><label>Openings</label><input type="number" placeholder="2" min="1"/></div>
+      <div class="fg"><label>Duration</label><select>
+        <option>2 months</option><option>3 months</option><option>6 months</option><option>Flexible</option>
+      </select></div>
+      <div class="fg full"><label>Role description</label><textarea placeholder="Responsibilities, deliverables, and learning outcomes..."></textarea></div>
+    </div>`;
+  container.appendChild(div);
+}
+
+function saveCompany() {
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  if (!name) { showToast('Please enter company name.', 'error'); return; }
+
+  const domains = [...document.querySelectorAll('#c-domains .domain-card.on')].map(d=>d.querySelector('.dn').textContent);
+  const roles = [...document.querySelectorAll('#roles-container .role-block')].map(rb => ({
+    title: rb.querySelector('input[type=text]')?.value || '',
+    domain: rb.querySelector('select')?.value || '',
+  }));
+
+  const company = {
+    id: Date.now(),
+    name,
+    sector: document.getElementById('c-sector').value,
+    hq: document.getElementById('c-hq').value,
+    contact: document.getElementById('c-contact').value,
+    email,
+    linkedin: document.getElementById('c-linkedin').value,
+    website: document.getElementById('c-website').value,
+    overview: document.getElementById('c-overview').value,
+    domains,
+    roles,
+    addedOn: new Date().toLocaleDateString()
+  };
+
+  companies.unshift(company);
+  addActivity(`${name} registered on Solvexors with ${roles.length} role(s)`, 'blue');
+  saveData();
+  showToast(`${name} posted on Solvexors!`, 'success');
+}
+
+// ── FILTERS ──
+function filterMatch(domain) {
+  document.querySelectorAll('#match-list .match-card').forEach(c => {
+    c.style.display = (domain === 'all' || c.dataset.domain === domain) ? 'flex' : 'none';
+  });
+}
+
+function filterMatchScore(min) {
+  document.querySelectorAll('#match-list .match-card').forEach(c => {
+    c.style.display = parseInt(c.dataset.score) >= parseInt(min) ? 'flex' : 'none';
+  });
+}
+
+function filterScreen(status, btn) {
+  document.querySelectorAll('.chip[onclick^="filterScreen"]').forEach(c => c.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  document.querySelectorAll('#screen-list .screen-card').forEach(c => {
+    c.style.display = (!status || c.dataset.status === status) ? 'block' : 'none';
+  });
+}
+
+function toggleScreen(head) {
+  head.nextElementSibling.classList.toggle('open');
+}
+
+// ── INIT ──
+function init() {
+  addRole();
+  updateDashboardNums();
+  updateDashboard();
+  document.getElementById('students-badge').textContent = students.length;
+
+  // Close modal on backdrop click
+  document.getElementById('profile-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeProfile();
+  });
+
+  // Drag & drop
+  const uz = document.getElementById('upload-zone');
+  uz.addEventListener('dragover', e => { e.preventDefault(); uz.classList.add('dragover'); });
+  uz.addEventListener('dragleave', () => uz.classList.remove('dragover'));
+  uz.addEventListener('drop', e => {
+    e.preventDefault();
+    uz.classList.remove('dragover');
+    const file = e.dataTransfer?.files[0];
+    if (file) parseResume(file);
+  });
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
